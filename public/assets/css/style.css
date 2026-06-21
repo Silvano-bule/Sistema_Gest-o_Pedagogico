@@ -1,0 +1,847 @@
+/* =====================================================================
+   SGP ESCOLAR — Folha de Estilos Principal
+   CSS puro, sem frameworks externos.
+   Organização:
+     1. Variáveis e Reset
+     2. Layout (sidebar, topbar, conteúdo)
+     3. Componentes (botões, cartões, tabelas, formulários)
+     4. Utilitários
+     5. Página de Login
+     6. Dashboard
+     7. Impressão (boletim e pauta)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIÁVEIS CSS E RESET
+   ===================================================================== */
+
+:root {
+    /* Paleta de cores institucionais */
+    --cor-primaria:    #2154CC;   /* Azul escuro — cor principal */
+    --cor-secundaria:  #2d6a9f;   /* Azul médio */
+    --cor-destaque:    #e8f1f9;   /* Azul muito claro — fundos suaves */
+    --cor-texto:       #2c3e50;   /* Cor padrão de texto */
+    --cor-texto-fraco: #6c7a89;   /* Texto secundário / rótulos */
+    --cor-fundo:       #f0f4f8;   /* Fundo geral da página */
+    --cor-branco:      #ffffff;
+    --cor-borda:       #dde3ea;
+
+    /* Cores de estado */
+    --cor-sucesso:     #27ae60;
+    --cor-sucesso-bg:  #d4edda;
+    --cor-perigo:      #c0392b;
+    --cor-perigo-bg:   #f8d7da;
+    --cor-aviso:       #d68910;
+    --cor-aviso-bg:    #fff3cd;
+    --cor-info:        #2980b9;
+    --cor-info-bg:     #d1ecf1;
+
+    /* Tamanhos */
+    --largura-sidebar: 240px;
+    --altura-topbar:   58px;
+    --raio-borda:      8px;
+    --sombra:          0 2px 8px rgba(0, 0, 0, 0.08);
+    --sombra-forte:    0 4px 16px rgba(0, 0, 0, 0.14);
+}
+
+/* Reset básico */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+input, select, textarea, button {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+
+/* =====================================================================
+   2. LAYOUT — SIDEBAR, TOPBAR E ÁREA DE CONTEÚDO
+   ===================================================================== */
+
+/* Sidebar — barra lateral fixa de navegação */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--largura-sidebar);
+    height: 100vh;
+    background-color: var(--cor-primaria);
+    overflow-y: auto;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo / nome do sistema no topo da sidebar */
+.sidebar-marca {
+    display: block;
+    padding: 18px 16px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    letter-spacing: 0.3px;
+}
+
+.sidebar-marca span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+}
+
+/* Cabeçalho de secção dentro do menu */
+.sidebar-secao {
+    padding: 10px 16px 4px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+}
+
+/* Links de navegação */
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 18px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.88rem;
+    transition: background 0.18s ease, padding-left 0.18s ease, color 0.18s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.ativo {
+    background-color: rgba(255, 255, 255, 0.11);
+    color: #fff;
+    padding-left: 24px;
+    text-decoration: none;
+}
+
+.sidebar-nav a .icone {
+    font-size: 1rem;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Conteúdo principal — empurrado para a direita da sidebar */
+.conteudo-principal {
+    margin-left: var(--largura-sidebar);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra superior — nome da página + usuário logado */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--altura-topbar);
+    background: var(--cor-branco);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.topbar-titulo {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.topbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+}
+
+.topbar-usuario .nome {
+    color: var(--cor-texto);
+    font-weight: 500;
+}
+
+.topbar-usuario .perfil-badge {
+    background: var(--cor-destaque);
+    color: var(--cor-secundaria);
+    font-size: 0.7rem;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Área de página — padding interno */
+.pagina {
+    padding: 22px 24px;
+    flex: 1;
+}
+
+
+/* =====================================================================
+   3. COMPONENTES
+   ===================================================================== */
+
+/* --- 3.1 BOTÕES --- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    text-decoration: none;
+}
+
+.btn:hover { text-decoration: none; }
+
+.btn-primario {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border-color: var(--cor-primaria);
+}
+.btn-primario:hover { background-color: var(--cor-secundaria); border-color: var(--cor-secundaria); color: #fff; }
+
+.btn-secundario {
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+    border-color: var(--cor-borda);
+}
+.btn-secundario:hover { background-color: var(--cor-fundo); border-color: #b0bec5; }
+
+.btn-perigo {
+    background-color: var(--cor-branco);
+    color: var(--cor-perigo);
+    border-color: var(--cor-perigo);
+}
+.btn-perigo:hover { background-color: var(--cor-perigo); color: #fff; }
+
+.btn-sucesso {
+    background-color: var(--cor-sucesso);
+    color: #fff;
+    border-color: var(--cor-sucesso);
+}
+.btn-sucesso:hover { background-color: #219a52; border-color: #219a52; color: #fff; }
+
+.btn-pequeno {
+    padding: 4px 11px;
+    font-size: 0.8rem;
+}
+
+.btn-bloco {
+    width: 100%;
+    justify-content: center;
+}
+
+/* --- 3.2 CARTÕES (cards) --- */
+
+.cartao {
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+.cartao-cabecalho {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--cor-borda);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cartao-cabecalho h5 {
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+    margin: 0;
+}
+
+.cartao-corpo {
+    padding: 20px;
+}
+
+/* Cartão de resumo — para o dashboard */
+.cartao-resumo {
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    padding: 20px 22px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--cor-secundaria);
+    transition: transform 0.18s ease;
+}
+
+.cartao-resumo:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-forte);
+}
+
+.cartao-resumo .numero {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    line-height: 1;
+}
+
+.cartao-resumo .rotulo {
+    color: var(--cor-texto-fraco);
+    font-size: 0.83rem;
+    margin-top: 5px;
+}
+
+.cartao-resumo.verde   { border-left-color: var(--cor-sucesso); }
+.cartao-resumo.laranja { border-left-color: #e67e22; }
+.cartao-resumo.vermelho{ border-left-color: var(--cor-perigo); }
+.cartao-resumo.roxo    { border-left-color: #8e44ad; }
+
+/* --- 3.3 TABELAS --- */
+
+.tabela-responsiva {
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tabela thead th {
+    background-color: #f5f7fa;
+    color: var(--cor-primaria);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--cor-borda);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f2f5;
+    vertical-align: middle;
+}
+
+.tabela tbody tr:hover {
+    background-color: var(--cor-destaque);
+}
+
+.tabela .centralizado {
+    text-align: center;
+}
+
+/* --- 3.4 FORMULÁRIOS --- */
+
+.form-grupo {
+    margin-bottom: 16px;
+}
+
+.form-rotulo {
+    display: block;
+    font-weight: 500;
+    font-size: 0.87rem;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.form-controle {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background: var(--cor-branco);
+    color: var(--cor-texto);
+    font-size: 0.9rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-controle:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(45, 106, 159, 0.14);
+}
+
+.form-dica {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--cor-texto-fraco);
+    margin-top: 3px;
+}
+
+/* Grade de formulário (colunas) */
+.grade {
+    display: grid;
+    gap: 16px;
+}
+
+.grade-2 { grid-template-columns: 1fr 1fr; }
+.grade-3 { grid-template-columns: 1fr 1fr 1fr; }
+.grade-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+/* --- 3.5 ALERTAS --- */
+
+.alerta {
+    padding: 11px 15px;
+    border-radius: var(--raio-borda);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.alerta-sucesso  { background: var(--cor-sucesso-bg);  color: #155724; border-left: 4px solid var(--cor-sucesso); }
+.alerta-perigo   { background: var(--cor-perigo-bg);   color: #721c24; border-left: 4px solid var(--cor-perigo); }
+.alerta-aviso    { background: var(--cor-aviso-bg);    color: #856404; border-left: 4px solid var(--cor-aviso); }
+.alerta-info     { background: var(--cor-info-bg);     color: #0c5460; border-left: 4px solid var(--cor-info); }
+
+/* --- 3.6 BADGES (etiquetas) --- */
+
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.badge-ativo     { background: #d4edda; color: #155724; }
+.badge-inativo   { background: #f8d7da; color: #721c24; }
+.badge-tecnico   { background: #fff3cd; color: #856404; }
+.badge-puniv     { background: var(--cor-destaque); color: var(--cor-primaria); }
+.badge-trimestre { background: #e8d5f5; color: #5b2c8d; }
+.badge-aprovado  { background: #d4edda; color: #155724; }
+.badge-reprovado { background: #f8d7da; color: #721c24; }
+
+/* --- 3.7 NOTAS --- */
+
+.nota-aprovado  { color: var(--cor-sucesso); font-weight: 700; }
+.nota-reprovado { color: var(--cor-perigo);  font-weight: 700; }
+
+/* Barra de frequência */
+.barra-progresso {
+    width: 100%;
+    height: 14px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra-progresso-fill {
+    height: 100%;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.4s ease;
+}
+
+.barra-verde  { background: var(--cor-sucesso); }
+.barra-vermelha { background: var(--cor-perigo); }
+
+
+/* =====================================================================
+   4. UTILITÁRIOS
+   ===================================================================== */
+
+/* Flexbox */
+.flex        { display: flex; }
+.flex-centro { display: flex; align-items: center; }
+.flex-entre  { display: flex; align-items: center; justify-content: space-between; }
+.flex-fim    { display: flex; align-items: center; justify-content: flex-end; }
+.flex-wrap   { flex-wrap: wrap; }
+.gap-1       { gap: 6px; }
+.gap-2       { gap: 12px; }
+.gap-3       { gap: 18px; }
+
+/* Espaçamento */
+.mb-1 { margin-bottom: 6px; }
+.mb-2 { margin-bottom: 12px; }
+.mb-3 { margin-bottom: 18px; }
+.mb-4 { margin-bottom: 24px; }
+.mt-1 { margin-top: 6px; }
+.mt-2 { margin-top: 12px; }
+.mt-3 { margin-top: 18px; }
+.mt-4 { margin-top: 24px; }
+
+/* Texto */
+.texto-centro   { text-align: center; }
+.texto-direita  { text-align: right; }
+.texto-fraco    { color: var(--cor-texto-fraco); }
+.texto-pequeno  { font-size: 0.8rem; }
+.negrito        { font-weight: 700; }
+.semi-negrito   { font-weight: 600; }
+
+/* Largura */
+.w-100 { width: 100%; }
+.w-auto { width: auto; }
+
+
+/* =====================================================================
+   5. PÁGINA DE LOGIN
+   ===================================================================== */
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Degradê institucional */
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+    padding: 20px;
+}
+
+.login-cartao {
+    background: var(--cor-branco);
+    border-radius: 12px;
+    padding: 38px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-logo .icone-escola {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.login-logo h2 {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.login-logo p {
+    color: var(--cor-texto-fraco);
+    font-size: 0.88rem;
+}
+
+.login-dica {
+    margin-top: 20px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    color: var(--cor-texto-fraco);
+    line-height: 1.7;
+}
+
+.login-dica code {
+    background: #e9ecef;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--cor-primaria);
+    font-family: monospace;
+}
+
+
+/* =====================================================================
+   6. DASHBOARD — VISÃO GERAL
+   ===================================================================== */
+
+/* Cartão de turma no dashboard */
+.cartao-turma {
+    background: var(--cor-branco);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+    padding: 16px 18px;
+    border-top: 3px solid var(--cor-secundaria);
+}
+
+.cartao-turma h6 {
+    font-weight: 600;
+    color: var(--cor-primaria);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.cartao-turma .info-linha {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    color: var(--cor-texto-fraco);
+    padding: 3px 0;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.cartao-turma .info-linha:last-child { border-bottom: none; }
+.cartao-turma .info-linha .valor { color: var(--cor-texto); font-weight: 500; }
+
+/* Linha de aluno com desempenho crítico */
+.aluno-atencao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f2f5;
+    font-size: 0.87rem;
+}
+
+.aluno-atencao:last-child { border-bottom: none; }
+
+.aluno-atencao .media-critica {
+    color: var(--cor-perigo);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* Grade do dashboard */
+.grade-dashboard {
+    display: grid;
+    gap: 16px;
+}
+
+.grade-resumos {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grade-turmas {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* =====================================================================
+   7. BOLETIM E PAUTA — ESTILOS DE IMPRESSÃO
+   ===================================================================== */
+
+/* Cabeçalho do boletim/pauta */
+.cabecalho-impresso {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+.cabecalho-impresso h2 {
+    font-size: 1.2rem;
+    color: var(--cor-primaria);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.cabecalho-impresso p {
+    font-size: 0.85rem;
+    color: var(--cor-texto-fraco);
+}
+
+/* Tabela de notas no boletim */
+.tabela-boletim th { background: var(--cor-primaria); color: #fff; padding: 9px 14px; }
+.tabela-boletim td { padding: 9px 14px; border: 1px solid var(--cor-borda); }
+
+/* Tabela da pauta (grade sheet) */
+.tabela-pauta th { background: var(--cor-primaria); color: #fff; padding: 8px 10px; font-size: 0.8rem; }
+.tabela-pauta td { padding: 8px 10px; border: 1px solid var(--cor-borda); font-size: 0.85rem; }
+
+/* Rodapé de assinaturas */
+.assinaturas {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    font-size: 0.83rem;
+    text-align: center;
+}
+
+.assinaturas .linha-assinatura {
+    border-top: 1px solid var(--cor-texto);
+    padding-top: 6px;
+    color: var(--cor-texto-fraco);
+}
+
+/* Estilos gerais de impressão */
+@media print {
+    .sem-impressao,
+    .sidebar,
+    .topbar,
+    .btn { display: none !important; }
+
+    .conteudo-principal { margin-left: 0 !important; }
+    .pagina { padding: 0 !important; }
+    body { background: white; font-size: 12px; }
+
+    .cartao { box-shadow: none; }
+    .tabela-boletim, .tabela-pauta { font-size: 11px; }
+
+    /* Força quebra de página */
+    .quebra-pagina { page-break-before: always; }
+}
+
+
+/* =====================================================================
+   8. PERFIL DO USUÁRIO — cartão colorido no topo de cada painel
+   ===================================================================== */
+
+.cartao-perfil {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    border-radius: var(--raio-borda);
+    padding: 22px 24px;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.cartao-perfil h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.cartao-perfil .sub { font-size: 0.85rem; opacity: 0.78; }
+
+
+/* =====================================================================
+   9. RESPONSIVIDADE
+   ===================================================================== */
+
+@media (max-width: 900px) {
+    .grade-resumos { grid-template-columns: 1fr 1fr; }
+    .grade-turmas  { grid-template-columns: 1fr 1fr; }
+    .grade-2, .grade-3, .grade-4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 660px) {
+    :root { --largura-sidebar: 0px; }
+    .sidebar { transform: translateX(-240px); transition: transform 0.3s; }
+    .sidebar.aberta { transform: translateX(0); width: 240px; }
+    .conteudo-principal { margin-left: 0; }
+    .grade-resumos { grid-template-columns: 1fr; }
+    .grade-turmas  { grid-template-columns: 1fr; }
+    .topbar { padding: 0 14px; }
+    .pagina { padding: 14px; }
+}
+
+
+/* =====================================================================
+   10. ESTILOS DE DECLARAÇÕES E DOCUMENTOS FORMAIS
+   ===================================================================== */
+
+.declaracao-documento {
+    background: #fff;
+    max-width: 780px;
+    margin: 0 auto 30px;
+    padding: 48px 56px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.8;
+    color: #111;
+}
+
+.decl-cabecalho { text-align: center; margin-bottom: 20px; }
+.decl-escola-nome { font-size: 1.3rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.decl-escola-sub { font-size: 0.9rem; color: #555; }
+.decl-linha { border: none; border-top: 2px solid #222; margin: 14px 0; }
+.decl-titulo { text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin: 24px 0 28px; }
+.decl-corpo { text-align: justify; font-size: 1rem; margin-bottom: 28px; }
+.decl-corpo p { margin-bottom: 14px; text-indent: 2em; }
+.decl-data { margin-top: 28px; text-align: right; font-size: 0.95rem; }
+.decl-assinaturas { display: flex; justify-content: space-around; margin-top: 56px; gap: 30px; }
+.decl-assin-bloco { text-align: center; min-width: 180px; }
+.decl-assin-linha { border-top: 1px solid #333; margin-bottom: 8px; }
+.decl-tabela-notas { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+.decl-tabela-notas th,
+.decl-tabela-notas td { border: 1px solid #999; padding: 6px 10px; }
+.decl-tabela-notas th { background: #f0f0f0; font-weight: 700; text-align: center; }
+.decl-tabela-notas td.centralizado { text-align: center; }
+
+
+/* =====================================================================
+   11. ESTILOS DE IMPRESSÃO MELHORADOS
+   ===================================================================== */
+
+@media print {
+    /* Ocultar elementos de navegação */
+    .sidebar, .topbar, .nao-imprimir,
+    form, .btn, .alerta { display: none !important; }
+
+    .conteudo-principal { margin-left: 0 !important; padding: 0 !important; }
+    .pagina { padding: 0 !important; }
+    body { background: white !important; font-size: 11px; }
+    .cartao { box-shadow: none !important; border: none !important; padding: 0 !important; }
+
+    /* Declaração — preenche a página A4 */
+    .declaracao-documento {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* Pauta final — rodapé com assinaturas visível */
+    .rodape-impressao { display: flex !important; justify-content: space-around; margin-top: 40px; padding: 0 20px; }
+    .assinatura-bloco { text-align: center; min-width: 160px; font-size: 10px; }
+    .assinatura-linha { border-top: 1px solid #333; margin-bottom: 6px; }
+
+    /* Cabeçalho de impressão */
+    .cabecalho-impressao { display: block !important; text-align: center; margin-bottom: 16px; }
+    .cabecalho-impressao .escola-nome { font-size: 14px; font-weight: 700; text-transform: uppercase; }
+
+    /* Tabela de impressão */
+    .tabela-impressao { font-size: 9px; }
+    .tabela-impressao th, .tabela-impressao td { padding: 3px 5px !important; }
+
+    .quebra-pagina { page-break-before: always; }
+}
+
+/* Cabeçalho de impressão — oculto no ecrã */
+.cabecalho-impressao { display: none; }
+
+.hero{
+    background-color: #0c5460;
+}
